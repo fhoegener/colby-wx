@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Colby Wx">
+<meta name="theme-color" content="#1a1033">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<title>Colby Wx</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1a1033;--card:#2b1b55;--nav:#120a26;--ink:#f4efff;--muted:#b9a9e6;--dim:#8b7bb8;--coral:#ff6b6b;--cyan:#33d6ff;--lime:#d4ff3a;--mint:#7dff9b;--ice:#8de9ff}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Inter,system-ui,-apple-system,sans-serif;-webkit-text-size-adjust:100%}
+body{min-height:100vh;overflow-x:hidden}
+.disp{font-family:Unbounded,Inter,sans-serif}
+main{padding:calc(env(safe-area-inset-top) + 16px) 20px calc(env(safe-area-inset-bottom) + 96px);max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.top small{display:block;font-size:13px;color:var(--muted)}
+h1{margin:0;font:800 34px/1.1 Unbounded,Inter,sans-serif}
+h2{margin:6px 0 0;font:700 22px/1.2 Unbounded,Inter,sans-serif;color:var(--coral)}
+.pill{display:inline-flex;align-items:center;gap:6px;background:var(--card);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;color:var(--lime)}
+.btn{appearance:none;border:0;background:var(--card);color:var(--ink);border-radius:999px;min-height:44px;min-width:44px;padding:0 14px;font:600 14px Inter,sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer}
+.btn:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.hero{border-radius:28px;padding:20px;color:var(--bg)}
+.hero .lbl{font-size:14px;font-weight:600}
+.big{font:800 64px/1 Unbounded,Inter,sans-serif;letter-spacing:-2px}
+.big span{font-size:22px;letter-spacing:0}
+.card{background:var(--card);border-radius:22px;padding:16px}
+.tile{display:flex;justify-content:space-between;align-items:center;text-decoration:none;color:var(--bg);border-radius:24px;padding:18px 20px}
+.tile .v{font:700 40px/1.05 Unbounded,Inter,sans-serif}
+.tile .v span{font-size:18px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat .k{font-size:12px;color:var(--muted)}
+.stat .n{font-size:22px;font-weight:700;white-space:nowrap}
+.hero .stat .k,.rec .k{color:inherit;font-weight:600}
+.mini{background:rgba(26,16,51,.12);border-radius:14px;padding:10px}
+.row{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:3px 0}
+.row span:first-child{color:var(--muted)}
+.row span:last-child{font-weight:600;text-align:right}
+.bars{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end;height:150px}
+.bar{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;font-size:11px;color:var(--muted)}
+.bar i{display:block;width:100%;border-radius:4px;background:var(--cyan)}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:6px;font-size:11px;color:var(--muted);text-align:center}
+.strikes{display:grid;grid-template-columns:76px minmax(0,1fr) auto;row-gap:8px;column-gap:8px;font-size:14px;align-items:center}
+.strikes .d{text-align:right;font-weight:700;white-space:nowrap}
+.storm{background:var(--card);border-radius:20px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px}
+.storm.on{border:2px solid var(--coral)}
+.storm small{font-size:13px;color:var(--muted)}
+.rec{border-radius:20px;padding:14px;color:var(--bg)}
+.rec .n{font-size:24px;font-weight:800;white-space:nowrap}
+.rec .k,.rec .w{font-size:12px;font-weight:600}
+.rec.dark{background:var(--card);color:var(--ink)}
+.rec.dark .k,.rec.dark .w{color:var(--muted)}
+.note{font-size:12px;color:var(--muted)}
+.warn{background:var(--coral);color:var(--bg);border-radius:16px;padding:12px 14px;font-size:14px;font-weight:600}
+nav{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--nav);border-top:1px solid var(--card);padding:8px 6px calc(env(safe-area-inset-bottom) + 8px)}
+nav a{text-decoration:none;color:var(--dim);display:flex;flex-direction:column;align-items:center;gap:3px;min-height:44px;font-size:11px;font-weight:600}
+nav a[aria-current=page]{color:var(--c)}
+.setup label{display:block;font-size:14px;font-weight:600;margin:12px 0 6px}
+.setup input{width:100%;min-height:44px;border-radius:12px;border:1px solid var(--dim);background:var(--bg);color:var(--ink);font:16px Inter,sans-serif;padding:0 12px}
+.spin{animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app"><div class="note">Loading Colby Farms weather…</div></main>
+<nav id="nav" aria-label="Sections"></nav>
+<script>
+{
+// ---------- settings: the feed URL and key come from this page's link (?api=…&key=…) ----------
+const qs = new URLSearchParams(location.search);
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+};
+const API = qs.get('api') || store.get('wx_api') || '';
+const KEY = qs.get('key') || store.get('wx_key') || '';
+if (qs.get('api')) store.set('wx_api', qs.get('api'));
+if (qs.get('key')) store.set('wx_key', qs.get('key'));
+
+const app = document.getElementById('app');
+const nav = document.getElementById('nav');
+let data = null, loading = false, lastError = '';
+try { data = JSON.parse(store.get('wx_data') || 'null'); } catch (e) { data = null; }
+
+// ---------- small helpers ----------
+const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const num = v => (v === '' || v == null || isNaN(Number(v))) ? null : Number(v);
+const fx = (v, d) => { const n = num(v); return n == null ? '–' : n.toFixed(d); };
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const DOW = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+function parts(s) { const m = String(s || '').match(/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{1,2}):(\d{2}))?/); return m ? { y: +m[1], mo: +m[2], d: +m[3], h: m[4] == null ? null : +m[4], mi: m[5] == null ? null : +m[5] } : null; }
+function clock(s) { const p = parts(s); if (!p || p.h == null) return ''; const h12 = ((p.h + 11) % 12) + 1; return h12 + ':' + String(p.mi).padStart(2, '0') + (p.h < 12 ? ' AM' : ' PM'); }
+function day(s) { const p = parts(s); return p ? MON[p.mo - 1] + ' ' + p.d : esc(s); }
+function ymd(s) { return String(s || '').slice(0, 10); }
+function todayYmd() { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function when(s) { return ymd(s) === todayYmd() ? 'Today, ' + clock(s) : day(s) + (clock(s) ? ', ' + clock(s) : ''); }
+function weekday(s) { const p = parts(s); return p ? DOW[new Date(p.y, p.mo - 1, p.d).getDay()] : ''; }
+function compass(deg) { const n = num(deg); return n == null ? '' : ['N','NE','E','SE','S','SW','W','NW'][Math.round(n / 45) % 8]; }
+const sum = (k, period) => { const s = data.summary && data.summary[k]; return s ? s[period] : null; };
+const rec = name => (data.records || []).find(r => r.Record === name) || {};
+const farm = name => { const r = (data.farm || []).find(r => r.Measure === name); return r ? r.Value : null; };
+const ICON = {
+  now: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  rain: '<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',
+  lightning: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+  storms: '<path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 8z"/>',
+  farm: '<path d="M12 21V10M12 10c0-4 3-6 7-6 0 4-3 6-7 6zM12 14c0-3-2.5-5-6-5 0 3.5 2.5 5 6 5z"/>',
+  chev: '<path d="m9 6 6 6-6 6"/>',
+  refresh: '<path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/>'
+};
+const svg = (name, size, color) => '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="' + (color || 'currentColor') + '" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICON[name] + '</svg>';
+const TABS = [['now', 'Now', '--coral'], ['rain', 'Rain', '--cyan'], ['lightning', 'Lightning', '--lime'], ['storms', 'Storms', '--ink'], ['farm', 'Farm', '--mint']];
+
+// ---------- header shared by every tab ----------
+function header(title, color) {
+  const n = data.now || {};
+  const read = n['Station reading time'];
+  const stale = read && minutesOld(read) > 45;
+  return '<div class="top"><div>' + (title ? '<h1 style="color:var(' + color + ')">' + title + '</h1>' : '<small>Colby Farms · Madison, AL</small>') +
+    '<small>Updated ' + esc(when(read)) + (stale ? ' · station quiet' : '') + '</small></div>' +
+    '<button class="btn" id="refresh" aria-label="Refresh">' + (loading ? '<span class="spin">' + svg('refresh', 18) + '</span>' : svg('refresh', 18)) + '</button></div>' +
+    (lastError ? '<div class="warn">Couldn\'t refresh: ' + esc(lastError) + '. Showing the last numbers.</div>' : '');
+}
+function minutesOld(s) { const p = parts(s); if (!p) return 0; return (Date.now() - new Date(p.y, p.mo - 1, p.d, p.h || 0, p.mi || 0).getTime()) / 60000; }
+function ongoing() { const s = (data.storms || [])[0]; return s && s.Status === 'Ongoing' ? s : null; }
+
+// ---------- tabs ----------
+function viewNow() {
+  const n = data.now || {};
+  const lastHr = num(n['Rain last hour (in)']) || 0, today = num(n['Rain today (in)']) || 0;
+  const cond = lastHr > 0 ? 'Raining' : today > 0 ? 'Rain earlier' : 'Dry';
+  const st = ongoing();
+  const lt = data.lightningToday || [];
+  const closest = lt.reduce((m, r) => { const v = num(r['Latest strike (mi)']); return v != null && (m == null || v < m) ? v : m; }, null);
+  const strikes = num(n['Lightning strikes today']) || 0;
+  return header('', '') +
+    (st ? '<div><span class="pill">' + svg('lightning', 14, '#d4ff3a') + 'Storm #' + esc(st['Storm #']) + ' ongoing</span></div>' : '') +
+    '<div class="hero" style="background:var(--coral)"><div class="lbl">Right now</div>' +
+      '<div style="display:flex;align-items:flex-end;gap:10px"><div class="big disp" style="font-size:88px;line-height:.9;letter-spacing:-3px">' + fx(n['Temp (°F)'], 0) + '°</div>' +
+      '<div style="padding-bottom:8px;font-size:15px;font-weight:600;line-height:1.35">' + cond + '<br>H ' + fx(n['High temp (°F)'], 0) + '° · L ' + fx(n['Low temp (°F)'], 0) + '°</div></div>' +
+      '<div class="g3" style="margin-top:10px">' +
+        '<div class="mini stat"><div class="k">Humidity</div><div class="n" style="font-size:18px">' + fx(n['Humidity (%)'], 0) + '%</div></div>' +
+        '<div class="mini stat"><div class="k">Wind ' + compass(n['Wind direction (°)']) + '</div><div class="n" style="font-size:18px">' + fx(n['Wind speed (mph)'], 0) + ' mph</div></div>' +
+        '<div class="mini stat"><div class="k">Pressure</div><div class="n" style="font-size:18px">' + fx(n['Pressure, relative (inHg)'], 2) + '</div></div>' +
+      '</div><div style="font-size:13px;font-weight:600;margin-top:8px">Feels like ' + fx(n['Feels like (°F)'], 0) + '° · gusts ' + fx(n['Wind gust (mph)'], 0) + ' mph · max today ' + fx(n['Max gust today (mph)'], 0) + '</div></div>' +
+    '<a class="tile" href="#rain" style="background:var(--cyan)"><div><div style="font-size:14px;font-weight:600">Rain today</div><div class="v">' + fx(today, 2) + '<span> in</span></div><div style="font-size:13px;font-weight:600">' + fx(lastHr, 2) + ' in in the last hour</div></div>' + svg('chev', 28, '#1a1033') + '</a>' +
+    '<a class="tile" href="#lightning" style="background:var(--lime)"><div><div style="font-size:14px;font-weight:600">Lightning today</div><div class="v">' + strikes + '<span> ' + (strikes === 1 ? 'strike' : 'strikes') + '</span></div><div style="font-size:13px;font-weight:600">' +
+      (strikes ? 'Closest ' + fx(closest, 1) + ' mi · last at ' + clock(n['Last strike time']) : 'None detected today') + '</div></div>' + svg('chev', 28, '#1a1033') + '</a>' +
+    '<div class="g2">' +
+      (st || data.storms && data.storms[0] ? stormTile(st || data.storms[0]) : '') +
+      '<a class="card" href="#farm" style="text-decoration:none;color:var(--ink)"><div class="note" style="font-size:13px">Chill hours</div><div style="font-size:20px;font-weight:700">' + fx(farm('Chill hours this season'), 1) + ' h</div><div class="note" style="font-size:13px">since Oct 1</div></a>' +
+    '</div>';
+}
+function stormTile(s) {
+  const big = num(s['Rank (by total rain)']) === 1 && (data.stormCount || 0) > 1;
+  return '<a class="card" href="#storms" style="text-decoration:none;color:var(--ink)"><div class="note" style="font-size:13px">Storm #' + esc(s['Storm #']) + '</div>' +
+    '<div style="font-size:20px;font-weight:700">' + (big ? 'Biggest yet' : s.Status === 'Ongoing' ? 'Ongoing' : 'Last storm') + '</div>' +
+    '<div class="note" style="font-size:13px">' + fx(s['Total rain (in)'], 2) + ' in · ' + fx(s['Duration (h)'], 1) + ' h</div></a>';
+}
+
+function viewRain() {
+  const n = data.now || {};
+  const today = num(n['Rain today (in)']) || 0;
+  const wettest = num(rec('Wettest day').Value);
+  const days = data.rainDays || [];
+  const max = Math.max(0.01, ...days.map(d => num(d.rain) || 0));
+  const st = ongoing();
+  return header('Rain', '--cyan') +
+    '<div class="hero" style="background:var(--cyan)"><div class="lbl">Today</div><div class="big disp">' + fx(today, 2) + '<span> in</span></div>' +
+      '<div style="font-size:14px;font-weight:600;margin-top:4px">' + (today > 0 && wettest != null && today >= wettest ? 'Wettest day since the station went in' : fx(n['Rain last hour (in)'], 2) + ' in in the last hour') + '</div></div>' +
+    '<div class="g3">' +
+      '<div class="card stat"><div class="k">7 days</div><div class="n">' + fx(sum('Rain (in)', 'last7'), 2) + '</div></div>' +
+      '<div class="card stat"><div class="k">This month</div><div class="n">' + fx(sum('Rain (in)', 'month'), 2) + '</div></div>' +
+      '<div class="card stat"><div class="k">This year</div><div class="n">' + fx(sum('Rain (in)', 'year'), 2) + '</div></div>' +
+    '</div>' +
+    '<div class="card" style="padding:18px 18px 14px"><div style="font-size:15px;font-weight:700;margin-bottom:12px">Last 7 days (in)</div><div class="bars">' +
+      days.map((d, i) => { const v = num(d.rain) || 0, last = i === days.length - 1; const h = v > 0 ? Math.max(3, Math.round(118 * v / max)) : 2;
+        return '<div class="bar"><div style="' + (last ? 'color:var(--cyan);font-weight:700' : '') + '">' + (v ? (v < 1 ? v.toFixed(2).replace(/^0/, '') : v.toFixed(2)) : '0') + '</div><i style="height:' + h + 'px;' + (v ? '' : 'background:#4a3a7a') + '"></i></div>'; }).join('') +
+    '</div><div class="days">' + days.map((d, i) => '<div style="' + (i === days.length - 1 ? 'color:var(--ink);font-weight:700' : '') + '">' + weekday(d.date) + '</div>').join('') + '</div></div>' +
+    (st ? '<div class="card" style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;align-items:center"><div style="font-size:15px;font-weight:700">Storm #' + esc(st['Storm #']) + ' · ongoing</div>' +
+      (st.Major === 'Yes' ? '<span style="font-size:12px;font-weight:700;color:var(--bg);background:var(--coral);border-radius:999px;padding:3px 10px">Major</span>' : '') + '</div>' +
+      '<div class="row"><span>Total</span><span>' + fx(st['Total rain (in)'], 2) + ' in since ' + clock(st.Start) + '</span></div>' +
+      '<div class="row"><span>Heaviest hour</span><span>' + fx(st['Heaviest 60 min (in)'], 2) + ' in, to ' + clock(st['Heaviest 60 min ended']) + '</span></div></div>' : '') +
+    '<div class="card"><div class="row"><span>Rainy days this month</span><span>' + esc(sum('Rainy days', 'month') ?? '–') + '</span></div>' +
+      '<div class="row"><span>Last month</span><span>' + fx(sum('Rain (in)', 'lastMonth'), 2) + ' in</span></div>' +
+      '<div class="row"><span>Last 30 days</span><span>' + fx(sum('Rain (in)', 'last30'), 2) + ' in</span></div></div>';
+}
+
+function viewLightning() {
+  const n = data.now || {};
+  const lt = data.lightningToday || [];
+  const total = num(n['Lightning strikes today']) || 0;
+  let inside = 0, mid = 0, closest = null;
+  lt.forEach(r => { const v = num(r['Latest strike (mi)']), k = num(r['New strikes']) || 0; if (v == null) return; if (v <= 10) inside += k; else if (v <= 25) mid += k; if (closest == null || v < closest) closest = v; });
+  // Strike map: distance only (the sensor gives no direction), dots spread evenly around the ring.
+  const R = 68, s25 = R / 25;
+  const dots = lt.map((r, i) => { const v = num(r['Latest strike (mi)']); if (v == null) return ''; const rr = Math.min(R, v * s25), a = (i / Math.max(1, lt.length)) * 2 * Math.PI - Math.PI / 2;
+    return '<circle cx="' + (75 + rr * Math.cos(a)).toFixed(1) + '" cy="' + (75 + rr * Math.sin(a)).toFixed(1) + '" r="' + (v <= 10 ? 4.5 : 4) + '" fill="#d4ff3a"' + (v <= 10 ? '' : ' opacity="0.75"') + '/>'; }).join('');
+  return header('Lightning', '--lime') +
+    '<div class="hero" style="background:var(--lime);display:flex;gap:14px;align-items:center"><div style="flex:1">' +
+      '<div class="lbl">Strikes today</div><div class="big disp" style="font-size:60px">' + total + '</div>' +
+      '<div style="font-size:13px;font-weight:600;margin-top:6px">' + (total ? 'Closest ' + fx(closest, 1) + ' mi<br>Last ' + fx(n['Last strike distance'], 1) + ' mi at ' + clock(n['Last strike time']) : 'None detected today') + '</div>' +
+      '<div style="font-size:11px;font-weight:600;margin-top:6px;opacity:.75">Map shows distance only; the sensor can\'t tell direction</div></div>' +
+      '<svg width="150" height="150" viewBox="0 0 150 150" role="img" aria-label="Today\'s strikes by distance, rings at 10 and 25 miles"><circle cx="75" cy="75" r="72" fill="#1a1033"/><circle cx="75" cy="75" r="68" fill="none" stroke="#4a3a7a" stroke-width="1.5" stroke-dasharray="3 4"/><circle cx="75" cy="75" r="' + (10 * s25).toFixed(1) + '" fill="none" stroke="#ff6b6b" stroke-width="2"/><circle cx="75" cy="75" r="6" fill="#33d6ff"/>' + dots +
+      '<text x="75" y="' + (75 - 10 * s25 - 4).toFixed(0) + '" fill="#ff6b6b" font-family="Inter,sans-serif" font-size="9" font-weight="700" text-anchor="middle">10 mi</text><text x="75" y="142" fill="#b9a9e6" font-family="Inter,sans-serif" font-size="9" font-weight="600" text-anchor="middle">25 mi</text></svg></div>' +
+    '<div class="g3">' +
+      '<div class="card stat"><div class="k">Inside 10 mi</div><div class="n" style="color:var(--coral)">' + inside + '</div></div>' +
+      '<div class="card stat"><div class="k">10–25 mi</div><div class="n">' + mid + '</div></div>' +
+      '<div class="card stat"><div class="k">This month</div><div class="n">' + esc(sum('Lightning strikes', 'month') ?? '–') + '</div></div>' +
+    '</div>' +
+    '<div class="card"><div style="font-size:15px;font-weight:700;margin-bottom:8px">Today\'s strikes</div>' +
+      (lt.length ? '<div class="strikes">' + lt.map(r => { const v = num(r['Latest strike (mi)']), k = num(r['New strikes']) || 0;
+        return '<div class="note" style="font-size:14px">' + clock(r['Latest strike at'] || r.Time) + '</div><div>' + k + (k === 1 ? ' strike' : ' strikes') + '</div><div class="d"' + (v != null && v <= 10 ? ' style="color:var(--coral)"' : '') + '>' + (v == null ? '–' : v.toFixed(1) + ' mi') + '</div>'; }).join('') + '</div>' +
+        '<div class="note" style="margin-top:10px">One row per 5-minute check. When several strikes land between checks, the distance is the latest one.</div>'
+      : '<div class="note" style="font-size:14px">No lightning yet today.</div>') + '</div>';
+}
+
+function viewStorms() {
+  const storms = data.storms || [];
+  const r = (name, label, unit, color, dec) => { const x = rec(name); const v = num(x.Value);
+    return '<div class="rec' + (color ? '' : ' dark') + '"' + (color ? ' style="background:var(' + color + ')"' : '') + '><div class="k">' + label + '</div><div class="n">' + (v == null ? '–' : v.toFixed(dec) + unit) + '</div><div class="w">' + (x.Date ? esc(when(x.Date).replace(/, $/, '')) : '') + '</div></div>'; };
+  return header('Storms', '--ink') +
+    (storms.length ? storms.map(s => { const on = s.Status === 'Ongoing'; const k = num(s['Lightning strikes']) || 0;
+      return '<div class="storm' + (on ? ' on' : '') + '"><div style="font-weight:700">#' + esc(s['Storm #']) + ' · ' + esc(when(s.Start)) + '</div><div class="disp" style="font-weight:700;color:var(--cyan)">' + fx(s['Total rain (in)'], 2) + ' in</div>' +
+        '<small>' + fx(s['Duration (h)'], 1) + ' h · gust ' + fx(s['Peak gust (mph)'], 0) + ' mph · ' + (k ? k + (k === 1 ? ' strike' : ' strikes') + (num(s['Closest strike (mi)']) != null ? ', closest ' + fx(s['Closest strike (mi)'], 1) + ' mi' : '') : 'no lightning') + '</small>' +
+        '<div style="font-size:12px;font-weight:700;color:' + (on ? 'var(--coral)' : 'var(--muted)') + '">' + (on ? 'Ongoing' : s.Major === 'Yes' ? 'Major' : '') + '</div></div>'; }).join('')
+      : '<div class="card note" style="font-size:14px">No storms logged yet.</div>') +
+    '<h2>Records</h2><div class="g2">' +
+      r('Wettest day', 'Wettest day', ' in', '--cyan', 2) + r('Hottest temperature', 'Hottest', '°', '--coral', 1) +
+      r('Coldest temperature', 'Coldest', '°', '--ice', 1) + r('Closest lightning strike', 'Closest strike', ' mi', '--lime', 1) +
+      r('Strongest wind gust', 'Strongest gust', ' mph', '', 0) + r('Most lightning in a day', 'Most lightning', '', '', 0) +
+    '</div>';
+}
+
+function viewFarm() {
+  const frost = farm('First fall frost this year');
+  return header('Farm', '--mint') +
+    '<div class="hero" style="background:var(--mint)"><div class="lbl">Chill hours this season</div><div class="big disp" style="font-size:60px">' + fx(farm('Chill hours this season'), 1) + '<span> h</span></div>' +
+      '<div style="font-size:13px;font-weight:600;margin-top:4px">Hours between 32 and 45°F since Oct 1</div></div>' +
+    '<div class="g2">' +
+      '<div class="card stat"><div class="k">Growing degree days</div><div class="n" style="font-size:24px">' + fx(farm('Growing degree days this year'), 1) + '</div><div class="k">since Jan 1, base 50°F</div></div>' +
+      '<div class="card stat"><div class="k">Frost days</div><div class="n" style="font-size:24px">' + fx(farm('Frost days this season'), 0) + '</div><div class="k">since Jul 1</div></div>' +
+      '<div class="card stat"><div class="k">Hours below 32°F</div><div class="n" style="font-size:24px">' + fx(farm('Hours below 32°F this season'), 1) + ' h</div><div class="k">this season</div></div>' +
+      '<div class="card stat"><div class="k">First fall frost</div><div class="n" style="font-size:24px">' + (parts(frost) ? day(frost) : esc(frost || '–')) + '</div><div class="k">this season</div></div>' +
+    '</div>' +
+    '<div class="card" style="display:flex;gap:12px;align-items:center"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#8de9ff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M4.9 6l14.2 12M19.1 6 4.9 18M2 12h20"/></svg>' +
+      '<div><div style="font-weight:700">Freeze alert at 34°F</div><div class="note" style="font-size:13px">Time to shut off the outside water valves. Sent by Chat and email.</div></div></div>' +
+    '<div class="card"><div style="font-weight:700;margin-bottom:6px">Sunshine</div>' +
+      '<div class="row"><span>Today</span><span>' + fx(sum('Sunshine hours', 'today'), 1) + ' h</span></div>' +
+      '<div class="row"><span>Yesterday</span><span>' + fx(sum('Sunshine hours', 'yesterday'), 1) + ' h</span></div>' +
+      '<div class="row"><span>Last 7 days</span><span>' + fx(sum('Sunshine hours', 'last7'), 1) + ' h</span></div>' +
+      '<div class="note" style="margin-top:6px">Estimated: time with sunlight at or above 120 W/m².</div></div>';
+}
+
+function viewSetup() {
+  return '<h1 style="color:var(--lime)">Colby Wx</h1><div class="card setup"><div style="font-weight:700">Connect to your weather sheet</div>' +
+    '<div class="note" style="font-size:14px;margin-top:6px">Paste the web app URL and key from the WeatherApp script. Then add this page to your Home Screen.</div>' +
+    '<form id="setup"><label for="api">Web app URL</label><input id="api" type="url" required placeholder="https://script.google.com/macros/s/…/exec" value="' + esc(API) + '">' +
+    '<label for="key">Key</label><input id="key" required autocomplete="off" value="' + esc(KEY) + '">' +
+    '<button class="btn" style="margin-top:16px;background:var(--lime);color:var(--bg);width:100%">Connect</button></form></div>';
+}
+
+// ---------- render, routing, refresh ----------
+const VIEWS = { now: viewNow, rain: viewRain, lightning: viewLightning, storms: viewStorms, farm: viewFarm };
+function tab() { const t = location.hash.slice(1); return VIEWS[t] ? t : 'now'; }
+function render() {
+  if (!API || !KEY) { app.innerHTML = viewSetup(); nav.style.display = 'none'; bindSetup(); return; }
+  nav.style.display = '';
+  const t = tab();
+  nav.innerHTML = TABS.map(([id, label, c]) => '<a href="#' + id + '" style="--c:var(' + c + ')"' + (id === t ? ' aria-current="page"' : '') + '>' + svg(id, 24) + label + '</a>').join('');
+  if (!data) { app.innerHTML = lastError ? '<div class="warn">Couldn\'t load the weather: ' + esc(lastError) + '</div><button class="btn" id="refresh">Try again</button>' : '<div class="note">Loading Colby Farms weather…</div>'; }
+  else app.innerHTML = VIEWS[t]();
+  const b = document.getElementById('refresh'); if (b) b.addEventListener('click', load);
+}
+function bindSetup() {
+  document.getElementById('setup').addEventListener('submit', e => {
+    e.preventDefault();
+    const a = document.getElementById('api').value.trim(), k = document.getElementById('key').value.trim();
+    location.href = location.pathname + '?api=' + encodeURIComponent(a) + '&key=' + encodeURIComponent(k);
+  });
+}
+async function load() {
+  if (!API || !KEY || loading) return;
+  loading = true; render();
+  try {
+    const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), 20000);
+    const res = await fetch(API + (API.includes('?') ? '&' : '?') + 'key=' + encodeURIComponent(KEY), { signal: ctrl.signal });
+    clearTimeout(t);
+    const j = await res.json();
+    if (j.error) throw new Error(j.error);
+    data = j; lastError = '';
+    store.set('wx_data', JSON.stringify(j));
+  } catch (e) {
+    lastError = e.name === 'AbortError' ? 'the sheet took too long' : (e.message || 'no connection');
+  }
+  loading = false; render();
+}
+window.addEventListener('hashchange', () => { render(); window.scrollTo(0, 0); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
+setInterval(() => { if (!document.hidden) load(); }, 5 * 60000);
+render();
+load();
+}
+</script>
+</body>
+</html>
