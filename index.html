@@ -96,11 +96,21 @@ const num = v => (v === '' || v == null || isNaN(Number(v))) ? null : Number(v);
 const fx = (v, d) => { const n = num(v); return n == null ? '–' : n.toFixed(d); };
 const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const DOW = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
-function parts(s) { const m = String(s || '').match(/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{1,2}):(\d{2}))?/); return m ? { y: +m[1], mo: +m[2], d: +m[3], h: m[4] == null ? null : +m[4], mi: m[5] == null ? null : +m[5] } : null; }
+const stationDateTime = new Intl.DateTimeFormat('sv-SE', {
+  timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit',
+  hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+});
+function hasOffset(s) { return /[T ].*(?:Z|[+-]\d{2}:?\d{2})$/i.test(s); }
+function stationText(s) {
+  if (!hasOffset(s)) return String(s || '');
+  const time = Date.parse(s);
+  return Number.isFinite(time) ? stationDateTime.format(time) : '';
+}
+function parts(s) { const m = stationText(s).match(/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{1,2}):(\d{2}))?/); return m ? { y: +m[1], mo: +m[2], d: +m[3], h: m[4] == null ? null : +m[4], mi: m[5] == null ? null : +m[5] } : null; }
 function clock(s) { const p = parts(s); if (!p || p.h == null) return ''; const h12 = ((p.h + 11) % 12) + 1; return h12 + ':' + String(p.mi).padStart(2, '0') + (p.h < 12 ? ' AM' : ' PM'); }
 function day(s) { const p = parts(s); return p ? MON[p.mo - 1] + ' ' + p.d : esc(s); }
-function ymd(s) { return String(s || '').slice(0, 10); }
-function todayYmd() { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function ymd(s) { return stationText(s).slice(0, 10); }
+function todayYmd() { return stationDateTime.format(Date.now()).slice(0, 10); }
 function when(s) { return ymd(s) === todayYmd() ? 'Today, ' + clock(s) : day(s) + (clock(s) ? ', ' + clock(s) : ''); }
 function weekday(s) { const p = parts(s); return p ? DOW[new Date(p.y, p.mo - 1, p.d).getDay()] : ''; }
 function compass(deg) { const n = num(deg); return n == null ? '' : ['N','NE','E','SE','S','SW','W','NW'][Math.round(n / 45) % 8]; }
@@ -129,7 +139,18 @@ function header(title, color) {
     '<button class="btn" id="refresh" aria-label="Refresh">' + (loading ? '<span class="spin">' + svg('refresh', 18) + '</span>' : svg('refresh', 18)) + '</button></div>' +
     (lastError ? '<div class="warn">Couldn\'t refresh: ' + esc(lastError) + '. Showing the last numbers.</div>' : '');
 }
-function minutesOld(s) { const p = parts(s); if (!p) return 0; return (Date.now() - new Date(p.y, p.mo - 1, p.d, p.h || 0, p.mi || 0).getTime()) / 60000; }
+function minutesOld(s) {
+  const now = Date.now();
+  if (hasOffset(s)) return (now - Date.parse(s)) / 60000;
+  const p = parts(s);
+  if (!p || p.h == null) return NaN;
+  const wallTime = Date.UTC(p.y, p.mo - 1, p.d, p.h, p.mi);
+  // Legacy readings omit the offset. At fall-back, prefer the latest matching minute already observed.
+  const candidates = [5, 6].map(hours => wallTime + hours * 3600000)
+    .filter(time => stationDateTime.format(time) === new Date(wallTime).toISOString().slice(0, 16).replace('T', ' '));
+  const time = candidates.filter(value => value <= now).at(-1) ?? candidates[0];
+  return (now - time) / 60000;
+}
 function ongoing() { const s = (data.storms || [])[0]; return s && s.Status === 'Ongoing' ? s : null; }
 
 // ---------- tabs ----------
